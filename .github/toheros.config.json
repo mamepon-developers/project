@@ -41,9 +41,21 @@
     "gate1": {
       "enabled": true,
       "riskMatrix": {
-        "Low": { "Low": true, "Medium": true, "High": false },
-        "Medium": { "Low": true, "Medium": true, "High": false },
-        "High": { "Low": false, "Medium": false, "High": false }
+        "Low": {
+          "Low": true,
+          "Medium": true,
+          "High": false
+        },
+        "Medium": {
+          "Low": true,
+          "Medium": true,
+          "High": false
+        },
+        "High": {
+          "Low": false,
+          "Medium": false,
+          "High": false
+        }
       },
       "requireRiskLabels": true,
       "maxChangedFiles": 25,
@@ -52,9 +64,21 @@
     "gate2": {
       "enabled": true,
       "riskMatrix": {
-        "Low": { "Low": true, "Medium": true, "High": false },
-        "Medium": { "Low": true, "Medium": false, "High": false },
-        "High": { "Low": false, "Medium": false, "High": false }
+        "Low": {
+          "Low": true,
+          "Medium": true,
+          "High": false
+        },
+        "Medium": {
+          "Low": true,
+          "Medium": false,
+          "High": false
+        },
+        "High": {
+          "Low": false,
+          "Medium": false,
+          "High": false
+        }
       },
       "checkRiskMatrix": true,
       "checkSpecAlignment": true,
@@ -64,9 +88,21 @@
     "gate3": {
       "enabled": false,
       "riskMatrix": {
-        "Low": { "Low": true, "Medium": false, "High": false },
-        "Medium": { "Low": false, "Medium": false, "High": false },
-        "High": { "Low": false, "Medium": false, "High": false }
+        "Low": {
+          "Low": true,
+          "Medium": false,
+          "High": false
+        },
+        "Medium": {
+          "Low": false,
+          "Medium": false,
+          "High": false
+        },
+        "High": {
+          "Low": false,
+          "Medium": false,
+          "High": false
+        }
       },
       "maxChangedFiles": 25,
       "maxChangedLines": 500,
@@ -86,18 +122,28 @@
     "testDirs": [],
     "riskFloors": [
       {
-        "globs": ["src/payment/**", "infra/**"],
+        "globs": [
+          "src/payment/**",
+          "infra/**"
+        ],
         "impact": "High",
         "severity": "Medium"
       }
     ],
     "forbidTestDeletion": true
   },
-  "reviewers": ["mamepone"],
+  "reviewers": [
+    "mamepone"
+  ],
   "loop": {
     "enabled": false,
     "maxOpenAiBacklogIssues": 2,
-    "focusAreas": []
+    "focusAreas": [],
+    "discoveredFromChildren": {
+      "aiLabel": true,
+      "maxOpenPerChild": 2,
+      "maxOpenTotal": 6
+    }
   },
   "branches": {
     "projectBase": "ai/project-{{ISSUE_NUMBER}}",
